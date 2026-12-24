@@ -1,9 +1,9 @@
 {
-  "name": "arknights-live",
+  "name": "arknights-zzz",
   "version": "0.3.1",
   "private": true,
   "license": "GPL-3.0-or-later",
-  "author": "arknights-live contributors",
+  "author": "arknights-zzz contributors",
   "description": "《明日方舟》卫戍协议对局实时覆盖层、旁路记录回放与战前战斗推演助手",
   "homepage": "https://github.com/KaworuLi/arknights-zzz#readme",
   "repository": {

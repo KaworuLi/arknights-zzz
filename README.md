@@ -42,14 +42,14 @@
 
 默认补丁支持从 v0.2.1 起的同底座版本跨版升级。发布流程会拦截超过 5 MiB 的补丁。资源基线 `scripts/patch-assets.json` 提取自 v0.2.1 发布清单中所有 `assets/` 文件的 SHA-256。更换 Electron 底座时需用新完整包的清单重新生成基线。
 - 采用 `asar: false` 平铺目录与文件级 SHA-256 清单（`app-manifest.json`）：
-  - 首次使用下载完整便携包 `arknights-live-<ver>-win-x64.zip` 解压即用；
-  - 同底座小版本升级只需下载体积仅几 MB 的 `arknights-live-<ver>-patch-win-x64.zip` 解压覆盖根目录，个人对局记录与配置独立存于 `%APPDATA%\arknights-live`，绝不被覆盖。
+  - 首次使用下载完整便携包 `arknights-zzz-<ver>-win-x64.zip` 解压即用；
+  - 同底座小版本升级只需下载体积仅几 MB 的 `arknights-zzz-<ver>-patch-win-x64.zip` 解压覆盖根目录，个人对局记录与配置独立存于 `%APPDATA%\arknights-zzz`，绝不被覆盖。
 
 ---
 
 ## 快速上手（普通玩家）
 
-1. **下载并运行（免装 Npcap 开箱即用）**：前往 [GitHub Releases](https://github.com/KaworuLi/arknights-zzz/releases) 下载最新 `arknights-live-<ver>-win-x64.zip`，解压到任意非系统只读目录，双击运行 `arknights-live.exe`。Windows 10/11 未装 Npcap 时会自动使用系统内置原生免驱动抓包（如需更低高带宽负载，也可选装 [npcap.com](https://npcap.com/#download) 官方驱动，无需 Wireshark）。
+1. **下载并运行（免装 Npcap 开箱即用）**：前往 [GitHub Releases](https://github.com/KaworuLi/arknights-zzz/releases) 下载最新 `arknights-zzz-<ver>-win-x64.zip`，解压到任意非系统只读目录，双击运行 `arknights-zzz.exe`。Windows 10/11 未装 Npcap 时会自动使用系统内置原生免驱动抓包（如需更低高带宽负载，也可选装 [npcap.com](https://npcap.com/#download) 官方驱动，无需 Wireshark）。
 2. **开始监听**：打开《明日方舟》并进入卫戍协议，在 Studio 主界面点击 **「开始使用」**（确认一次 UAC 授权），悬浮层与侧栏会自动贴合游戏窗口；每局结束自动保存对局记录并继续待机等待下一局。
 
 ### 常用快捷键
@@ -83,7 +83,7 @@
 ### 目录结构
 
 ```text
-arknights-live/
+arknights-zzz/
 ├── src/
 │   ├── engine/              # 纯 TS 核心状态机（无 Electron 依赖）：pcapng / TCP 重组 / 协议解析 / 盟约 / 战斗与复盘
 │   ├── live/                # 实机监听会话、Npcap / ETW 提权桥接、窗口追踪、录像编码
@@ -128,13 +128,13 @@ npm run build
 npm run build:native
 
 # 打包 Windows 产物
-npm run pack:dir          # 免安装目录：release/win-unpacked/arknights-live.exe
-npm run pack:zip          # 便携压缩包：release/arknights-live-<ver>-win-x64.zip
+npm run pack:dir          # 免安装目录：release/win-unpacked/arknights-zzz.exe
+npm run pack:zip          # 便携压缩包：release/arknights-zzz-<ver>-win-x64.zip
 npm run pack:patch        # 完整代码和模拟器，加上相对 v0.2.1 的累计资源差异
 npm run release           # 或直接双击根目录 pack-release.bat 进入交互式打包向导
 ```
 
-> 打包态数据目录默认落在 `%APPDATA%\arknights-live\`（可通过环境变量 `AK_DATA_DIR`、`AK_RECORDS_DIR` 覆盖）；源码开发态直接读写仓库下的 `records/`（已被 `.gitignore` 忽略）。
+> 打包态数据目录默认落在 `%APPDATA%\arknights-zzz\`（可通过环境变量 `AK_DATA_DIR`、`AK_RECORDS_DIR` 覆盖）；源码开发态直接读写仓库下的 `records/`（已被 `.gitignore` 忽略）。
 
 ### 数据、素材与推演内核同步
 

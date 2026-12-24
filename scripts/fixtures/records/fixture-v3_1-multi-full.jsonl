@@ -1,4 +1,4 @@
-{"type":"header","schema":1,"createdAt":"2026-11-01T00:00:00.000Z","seat":4,"source":"fixture-v3_1-multi-full.jsonl","app":"arknights-live/0.1","privacy":"anonymized"}
+{"type":"header","schema":1,"createdAt":"2026-11-01T00:00:00.000Z","seat":4,"source":"fixture-v3_1-multi-full.jsonl","app":"arknights-zzz/0.1","privacy":"anonymized"}
 {"type":"frame","t":1793491200000,"dir":"c2s","msg":1,"data":"AAAAAAAAAAAAAChU"}
 {"type":"frame","t":1793491200003,"dir":"c2s","msg":5,"data":""}
 {"type":"frame","t":1793491200067,"dir":"s2c","msg":6,"data":"AAAAAAAAAAAAAAAAAAA="}

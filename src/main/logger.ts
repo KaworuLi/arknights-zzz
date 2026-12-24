@@ -1,7 +1,7 @@
 /**
  * 本体运行诊断日志（零外部依赖、按天滚动、超限自动切分、默认保留 7 天）：
  *
- * - 默认目录：`writableRoot/logs/`（打包态 `%APPDATA%\arknights-live\logs\`，开发态仓库 `logs/`）
+ * - 默认目录：`writableRoot/logs/`（打包态 `%APPDATA%\arknights-zzz\logs\`，开发态仓库 `logs/`）
  * - 文件命名：`app-YYYY-MM-DD.log`（超过单文件上限自动归档为 `app-YYYY-MM-DD.1.log` …）
  * - 隐私约束：绝不记录任何协议原始载荷、账号 Token、玩家 UID 或聊天/社交内容；仅记录状态跳变、
  *   网卡/窗口枚举摘要、抓包进程健康态与异常堆栈，便于用户一键打包发回定位问题。

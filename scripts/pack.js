@@ -6,7 +6,7 @@
  *
  * 用法：
  *   node scripts/pack.js --dir            仅产出未压缩目录 release/win-unpacked/（默认用户发行版，不含复盘攻略与开发入口）
- *   node scripts/pack.js --target zip     产出便携压缩包 release/arknights-live-<ver>-win-x64.zip
+ *   node scripts/pack.js --target zip     产出便携压缩包 release/arknights-zzz-<ver>-win-x64.zip
  *   node scripts/pack.js --dev            开启开发者开关（包含复盘攻略工作台与开发者调试项）
  *   node scripts/pack.js                  按 electron-builder.yml 产出 zip + nsis 安装包
  */

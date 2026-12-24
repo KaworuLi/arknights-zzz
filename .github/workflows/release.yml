@@ -220,7 +220,7 @@ jobs:
           $isDev = "${{ steps.meta.outputs.dev_build }}" -eq "true"
 
           $required = @(
-            'arknights-live.exe',
+            'arknights-zzz.exe',
             'resources\app\dist\main\main.js',
             'resources\app\dist\build-features.json',
             'resources\app\dist\ui\studio\index.html',
@@ -259,8 +259,8 @@ jobs:
           $outDir = "release\upload"
           New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
-          $portableZip = "release\arknights-live-$ver-win-x64.zip"
-          $patchZip = "release\arknights-live-$ver-patch-win-x64.zip"
+          $portableZip = "release\arknights-zzz-$ver-win-x64.zip"
+          $patchZip = "release\arknights-zzz-$ver-patch-win-x64.zip"
           $manifestSrc = "$unpacked\resources\app-manifest.json"
           if (-not (Test-Path $portableZip)) { throw "缺少便携完整包：$portableZip" }
           if (-not (Test-Path $patchZip)) { throw "缺少增量补丁包：$patchZip" }
@@ -294,7 +294,7 @@ jobs:
           Copy-Item $manifestSrc -Destination (Join-Path $outDir "app-manifest.json")
 
           if ("${{ steps.meta.outputs.include_nsis }}" -eq "true") {
-            $setupExe = "release\arknights-live-$ver-win-x64-setup.exe"
+            $setupExe = "release\arknights-zzz-$ver-win-x64-setup.exe"
             if (-not (Test-Path $setupExe)) { throw "缺少 NSIS 安装包：$setupExe" }
             Copy-Item $setupExe -Destination $outDir
           }
@@ -335,7 +335,7 @@ jobs:
             $desc = switch -Wildcard ($f.Name) {
               "*-patch-win-x64.zip" { "老玩家增量升级包（直接解压覆盖旧版根目录）"; break }
               "*-win-x64-setup.exe" { "Windows 安装向导（NSIS）"; break }
-              "*-win-x64.zip"       { "新玩家完整便携包（免安装，解压运行 ``arknights-live.exe``）"; break }
+              "*-win-x64.zip"       { "新玩家完整便携包（免安装，解压运行 ``arknights-zzz.exe``）"; break }
               "app-manifest.json"   { "分层文件 SHA-256 清单（供增量补丁与后续自动更新比对）"; break }
               "SHA256SUMS.txt"      { "本版本所有发布文件的 SHA-256 校验值"; break }
               default               { "附加发布文件"; break }
@@ -393,8 +393,8 @@ jobs:
 
           ### 快速上手 / 升级方式
 
-          1. **首次使用（新玩家）**：下载 ``arknights-live-$ver-win-x64.zip``，解压到任意目录后运行 ``arknights-live.exe`` 即可开箱使用（Windows 10/11 已内置原生免驱动抓包，无需安装 Npcap 或 Wireshark；如需极高下载带宽下更低 CPU 占用，也可选装 [Npcap](https://npcap.com/#download)）。
-          2. **已有旧版（同 Electron ``$electronVer`` 底座）**：只需下载体积仅几 MB 的 ``arknights-live-$ver-patch-win-x64.zip``，直接解压覆盖到旧版根目录即可完成升级（个人对局记录与配置保存在 ``%APPDATA%\arknights-live``，不会被覆盖；老版本 ``resources\scripts`` 中遗留的旧 ``.ps1`` 文件可安全删除）。
+          1. **首次使用（新玩家）**：下载 ``arknights-zzz-$ver-win-x64.zip``，解压到任意目录后运行 ``arknights-zzz.exe`` 即可开箱使用（Windows 10/11 已内置原生免驱动抓包，无需安装 Npcap 或 Wireshark；如需极高下载带宽下更低 CPU 占用，也可选装 [Npcap](https://npcap.com/#download)）。
+          2. **已有旧版（同 Electron ``$electronVer`` 底座）**：只需下载体积仅几 MB 的 ``arknights-zzz-$ver-patch-win-x64.zip``，直接解压覆盖到旧版根目录即可完成升级（个人对局记录与配置保存在 ``%APPDATA%\arknights-zzz``，不会被覆盖；老版本 ``resources\scripts`` 中遗留的旧 ``.ps1`` 文件可安全删除）。
 
           ### 本次主要变更
 
@@ -504,7 +504,7 @@ jobs:
           }
           $ver = "${{ steps.meta.outputs.version }}"
           Write-Host "Publishing online incremental update feed for v$ver..."
-          node scripts/publish-update.mjs --resources release/win-unpacked/resources --patch-zip "release/arknights-live-$ver-patch-win-x64.zip" --portable-zip "release/arknights-live-$ver-win-x64.zip"
+          node scripts/publish-update.mjs --resources release/win-unpacked/resources --patch-zip "release/arknights-zzz-$ver-patch-win-x64.zip" --portable-zip "release/arknights-zzz-$ver-win-x64.zip"
           if ($LASTEXITCODE -ne 0) {
             Write-Host "::warning::在线增量更新推送失败，不影响 GitHub Release。可在本地补推：npm run publish:update"
             exit $LASTEXITCODE

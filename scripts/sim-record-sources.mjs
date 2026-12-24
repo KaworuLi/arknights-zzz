@@ -4,7 +4,7 @@
  * 统一覆盖 3 处本地录像来源（按文件名去重）：
  *   1. records  : <LIVE_ROOT>/records
  *   2. debug    : <LIVE_ROOT>/debug
- *   3. appdata  : %APPDATA%/arknights-live/records
+ *   3. appdata  : %APPDATA%/arknights-zzz/records
  */
 
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ function resolveAppDataRecordsDir() {
     return path.resolve(process.env.AK_LIVE_APPDATA_RECORDS);
   }
   const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
-  return path.join(appData, 'arknights-live', 'records');
+  return path.join(appData, 'arknights-zzz', 'records');
 }
 
 export function getDefaultRecordSources(liveRoot = LIVE_ROOT) {

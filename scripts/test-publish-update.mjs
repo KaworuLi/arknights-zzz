@@ -90,9 +90,9 @@ function writeSampleRelease(root, version, filesMap) {
     files: manifestFiles,
   };
   fs.writeFileSync(path.join(resourcesDir, 'app-manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-  const patchPath = path.join(root, `arknights-live-${version}-patch-win-x64.zip`);
+  const patchPath = path.join(root, `arknights-zzz-${version}-patch-win-x64.zip`);
   fs.writeFileSync(patchPath, Buffer.from(`fake-patch-${version}`));
-  const portablePath = path.join(root, `arknights-live-${version}-win-x64.zip`);
+  const portablePath = path.join(root, `arknights-zzz-${version}-win-x64.zip`);
   fs.writeFileSync(portablePath, Buffer.from(`fake-portable-${version}`));
   return { resourcesDir, patchPath, portablePath, manifest };
 }
@@ -102,10 +102,10 @@ async function run() {
   const cosAuth = signCosRequest({
     method: 'PUT',
     pathname: '/stable/latest.json',
-    host: 'arknights-live-1300000000.cos.ap-shanghai.myqcloud.com',
+    host: 'arknights-zzz-1300000000.cos.ap-shanghai.myqcloud.com',
     secretId: 'AKID_TEST',
     secretKey: 'SECRET_TEST',
-    headers: { 'Content-Type': 'application/json', Host: 'arknights-live-1300000000.cos.ap-shanghai.myqcloud.com' },
+    headers: { 'Content-Type': 'application/json', Host: 'arknights-zzz-1300000000.cos.ap-shanghai.myqcloud.com' },
     nowSec: 1700000000,
   });
   assert.match(cosAuth, /^q-sign-algorithm=sha1&q-ak=AKID_TEST&q-sign-time=1699999940;1700000600&/);
@@ -115,7 +115,7 @@ async function run() {
   const awsSigned = signAwsV4Request({
     method: 'PUT',
     endpoint: 'https://acc123.r2.cloudflarestorage.com',
-    bucket: 'arknights-live',
+    bucket: 'arknights-zzz',
     key: "stable/files/a!b'c(d)*",
     query: 'z=2&a=1',
     accessKeyId: 'R2_KEY',
@@ -123,7 +123,7 @@ async function run() {
     body: Buffer.from('hello'),
     now: new Date('2026-12-22T12:00:00.000Z'),
   });
-  assert.equal(awsSigned.url, 'https://acc123.r2.cloudflarestorage.com/arknights-live/stable/files/a%21b%27c%28d%29%2A?a=1&z=2');
+  assert.equal(awsSigned.url, 'https://acc123.r2.cloudflarestorage.com/arknights-zzz/stable/files/a%21b%27c%28d%29%2A?a=1&z=2');
   assert.match(
     awsSigned.headers.Authorization,
     /^AWS4-HMAC-SHA256 Credential=R2_KEY\/20261222\/auto\/s3\/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=[a-f0-9]{64}$/,
@@ -131,24 +131,24 @@ async function run() {
 
   // 2) COS 安全拦截：禁止完整包 / 安装程序 / 尾斜杠绕过 / 超限大文件
   const cosGuard = new CosStorageClient({
-    bucket: 'arknights-live-1300000000',
+    bucket: 'arknights-zzz-1300000000',
     region: 'ap-shanghai',
     secretId: 'id',
     secretKey: 'key',
     maxObjectBytes: 1024,
   });
-  assert.throws(() => cosGuard.assertSafeForCos('stable/v0.3.0/arknights-live-0.3.0-win-x64.zip', 100), /禁止上传完整安装包/);
-  assert.throws(() => cosGuard.assertSafeForCos('stable/v0.3.0/arknights-live-0.3.0-win-x64.zip/', 100), /禁止上传完整安装包/);
-  assert.throws(() => cosGuard.assertSafeForCos('stable/v0.3.0/arknights-live-0.3.0-win-x64-setup.exe', 100), /禁止上传完整安装包/);
+  assert.throws(() => cosGuard.assertSafeForCos('stable/v0.3.0/arknights-zzz-0.3.0-win-x64.zip', 100), /禁止上传完整安装包/);
+  assert.throws(() => cosGuard.assertSafeForCos('stable/v0.3.0/arknights-zzz-0.3.0-win-x64.zip/', 100), /禁止上传完整安装包/);
+  assert.throws(() => cosGuard.assertSafeForCos('stable/v0.3.0/arknights-zzz-0.3.0-win-x64-setup.exe', 100), /禁止上传完整安装包/);
   assert.throws(() => cosGuard.assertSafeForCos('stable/files/hugeblob', 2048), /超过上限/);
-  cosGuard.assertSafeForCos('stable/v0.3.0/arknights-live-0.3.0-patch-win-x64.zip', 512);
+  cosGuard.assertSafeForCos('stable/v0.3.0/arknights-zzz-0.3.0-patch-win-x64.zip', 512);
 
   // 3) 部分凭据缺失显式报错（防止 CI 静默跳过 R2）
   assert.throws(
     () =>
       resolveClientsFromEnv({
         R2_ENDPOINT: 'https://acc.r2.cloudflarestorage.com',
-        R2_BUCKET: 'arknights-live',
+        R2_BUCKET: 'arknights-zzz',
         R2_ACCESS_KEY_ID: 'key',
         R2_SECRET_ACCESS_KEY: 'secret',
         R2_PUBLIC_BASE_URL: '',

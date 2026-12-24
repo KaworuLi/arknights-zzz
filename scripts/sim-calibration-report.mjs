@@ -6,7 +6,7 @@
  *   node scripts/sim-calibration-report.mjs --file <path>
  *   node scripts/sim-calibration-report.mjs --json
  *
- * 默认依次尝试：AK_SIM_CALIBRATION_FILE、源码工作区根目录、%APPDATA%/arknights-live。
+ * 默认依次尝试：AK_SIM_CALIBRATION_FILE、源码工作区根目录、%APPDATA%/arknights-zzz。
  * 样本单位是回合；同一局内回合相关，本报告只是描述统计，不是准确率认证。
  */
 
@@ -54,7 +54,7 @@ if (explicitFile) {
   const candidates = [
     process.env.AK_DATA_DIR?.trim() ? path.join(process.env.AK_DATA_DIR.trim(), 'sim-calibration.jsonl') : '',
     path.join(ROOT, 'sim-calibration.jsonl'),
-    process.env.APPDATA ? path.join(process.env.APPDATA, 'arknights-live', 'sim-calibration.jsonl') : '',
+    process.env.APPDATA ? path.join(process.env.APPDATA, 'arknights-zzz', 'sim-calibration.jsonl') : '',
   ].filter(Boolean).map((item) => path.resolve(item));
   file = candidates.find((candidate) => fs.existsSync(candidate)) || '';
   if (!file) {

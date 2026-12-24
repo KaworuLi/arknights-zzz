@@ -1697,7 +1697,7 @@ app.whenReady().then(() => {
               createdAt: new Date().toISOString(),
               seat,
               source: 'battle.pcapng',
-              app: 'arknights-live/0.1',
+              app: 'arknights-zzz/0.1',
             },
             frames,
             duration: frames.length ? frames[frames.length - 1].t - frames[0].t : 0,

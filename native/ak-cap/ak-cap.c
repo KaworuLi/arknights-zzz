@@ -1,5 +1,5 @@
 /*
- * ak-cap: Lightweight native Windows packet capturer for arknights-live.
+ * ak-cap: Lightweight native Windows packet capturer for arknights-zzz.
  *
  * Dual capture backend (zero Wireshark, zero PowerShell, zero external runtime DLLs):
  *   1. Npcap backend (preferred when wpcap.dll is present; kernel BPF filter, non-promisc first)
@@ -3090,7 +3090,7 @@ static int run_npcap_capture(
 
 static void print_usage(void) {
     fprintf(stderr,
-        "ak-cap " AK_CAP_VERSION " - Lightweight Npcap + Windows Native ETW + Local Proxy Loopback capturer for arknights-live\n"
+        "ak-cap " AK_CAP_VERSION " - Lightweight Npcap + Windows Native ETW + Local Proxy Loopback capturer for arknights-zzz\n"
         "Usage:\n"
         "  ak-cap -D\n"
         "  ak-cap --net-info\n"

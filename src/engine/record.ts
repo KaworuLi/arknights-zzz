@@ -66,7 +66,7 @@ export function writeRecord(
     createdAt: options?.createdAt || new Date().toISOString(),
     seat,
     source: sanitizeRecordSource(source),
-    app: 'arknights-live/0.1',
+    app: 'arknights-zzz/0.1',
     ...(gameVersion ? { gameVersion } : {}),
     ...(options?.interrupted ? { interrupted: true } : {}),
     privacy: options?.anonymizePlayers ? 'anonymized' : 'credentials',

@@ -159,7 +159,7 @@ function applyLivePatches(outDir) {
     const src = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
     if (src.includes(replacement)) return;
     if (!src.includes(target)) {
-      throw new Error(`[sync-sim] 无法应用 arknights-live 本地补丁，目标片段已变化：${rel}`);
+      throw new Error(`[sync-sim] 无法应用 arknights-zzz 本地补丁，目标片段已变化：${rel}`);
     }
     fs.writeFileSync(file, src.replace(target, replacement), 'utf8');
   };
@@ -254,7 +254,7 @@ function main() {
     private: true,
     type: 'module',
     license: spPkg.license || 'GPL-3.0-or-later',
-    description: 'Trimmed headless simulation engine subset extracted from Stronghold-Protocol for arknights-live',
+    description: 'Trimmed headless simulation engine subset extracted from Stronghold-Protocol for arknights-zzz',
     homepage: spPkg.homepage || 'https://github.com/sganggs/Stronghold-Protocol',
   };
   fs.writeFileSync(path.join(OUT_DIR, 'package.json'), `${JSON.stringify(minimalPkg, null, 2)}\n`, 'utf8');

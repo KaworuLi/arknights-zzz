@@ -10,75 +10,75 @@ const { inspectAssetsHealth, resolveAppPaths } = require('../dist/main/paths');
   const existing = new Set([path.resolve('X:/work/arknights/Stronghold-Protocol/server/data.js')]);
   const p = resolveAppPaths({
     isPackaged: false,
-    appRoot: 'X:/work/arknights-live',
-    userDataDir: 'C:/Users/demo/AppData/Roaming/arknights-live',
+    appRoot: 'X:/work/arknights-zzz',
+    userDataDir: 'C:/Users/demo/AppData/Roaming/arknights-zzz',
     env: {},
     existsSync: (f) => existing.has(path.resolve(f)),
   });
-  assert.equal(p.runtimeRoot, path.resolve('X:/work/arknights-live'));
-  assert.equal(p.assetsDir, path.resolve('X:/work/arknights-live/assets'));
-  assert.equal(p.recordsDir, path.resolve('X:/work/arknights-live/records'));
-  assert.equal(p.exportsDir, path.resolve('X:/work/arknights-live/exports'));
-  assert.equal(p.logsDir, path.resolve('X:/work/arknights-live/logs'));
-  assert.equal(p.liveCaptureScript, path.resolve('X:/work/arknights-live/scripts/live-capture.ps1'));
-  assert.equal(p.capturerExe, path.resolve('X:/work/arknights-live/bin/ak-cap.exe'));
-  assert.equal(p.winHelperExe, path.resolve('X:/work/arknights-live/bin/ak-win.exe'));
-  assert.equal(p.updaterExe, path.resolve('X:/work/arknights-live/bin/ak-updater.exe'));
-  assert.equal(p.manifestFile, path.resolve('X:/work/arknights-live/app-manifest.json'));
-  assert.equal(p.updatesDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-live/updates'));
-  assert.equal(p.simWorkerHostScript, path.resolve('X:/work/arknights-live/scripts/sim-worker-host.mjs'));
+  assert.equal(p.runtimeRoot, path.resolve('X:/work/arknights-zzz'));
+  assert.equal(p.assetsDir, path.resolve('X:/work/arknights-zzz/assets'));
+  assert.equal(p.recordsDir, path.resolve('X:/work/arknights-zzz/records'));
+  assert.equal(p.exportsDir, path.resolve('X:/work/arknights-zzz/exports'));
+  assert.equal(p.logsDir, path.resolve('X:/work/arknights-zzz/logs'));
+  assert.equal(p.liveCaptureScript, path.resolve('X:/work/arknights-zzz/scripts/live-capture.ps1'));
+  assert.equal(p.capturerExe, path.resolve('X:/work/arknights-zzz/bin/ak-cap.exe'));
+  assert.equal(p.winHelperExe, path.resolve('X:/work/arknights-zzz/bin/ak-win.exe'));
+  assert.equal(p.updaterExe, path.resolve('X:/work/arknights-zzz/bin/ak-updater.exe'));
+  assert.equal(p.manifestFile, path.resolve('X:/work/arknights-zzz/app-manifest.json'));
+  assert.equal(p.updatesDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-zzz/updates'));
+  assert.equal(p.simWorkerHostScript, path.resolve('X:/work/arknights-zzz/scripts/sim-worker-host.mjs'));
   assert.equal(p.spRoot, path.resolve('X:/work/arknights/Stronghold-Protocol'));
 }
 
 // 2) 打包态默认路径：只读在 resources/app（asar: false），素材/脚本/推演核心在 resourcesPath，可写数据全落 userData
 {
-  const existing = new Set([path.resolve('C:/Apps/arknights-live/resources/vendor/stronghold-sim/server/data.js')]);
+  const existing = new Set([path.resolve('C:/Apps/arknights-zzz/resources/vendor/stronghold-sim/server/data.js')]);
   const p = resolveAppPaths({
     isPackaged: true,
-    appRoot: 'C:/Apps/arknights-live/resources/app',
-    resourcesPath: 'C:/Apps/arknights-live/resources',
-    exeDir: 'C:/Apps/arknights-live',
-    userDataDir: 'C:/Users/demo/AppData/Roaming/arknights-live',
+    appRoot: 'C:/Apps/arknights-zzz/resources/app',
+    resourcesPath: 'C:/Apps/arknights-zzz/resources',
+    exeDir: 'C:/Apps/arknights-zzz',
+    userDataDir: 'C:/Users/demo/AppData/Roaming/arknights-zzz',
     env: {},
     existsSync: (f) => existing.has(path.resolve(f)),
   });
-  assert.equal(p.dataDir, path.resolve('C:/Apps/arknights-live/resources/app/data'));
-  assert.equal(p.rendererDir, path.resolve('C:/Apps/arknights-live/resources/app/renderer'));
-  assert.equal(p.runtimeRoot, path.resolve('C:/Apps/arknights-live/resources'));
-  assert.equal(p.assetsDir, path.resolve('C:/Apps/arknights-live/resources/assets'));
-  assert.equal(p.liveCaptureScript, path.resolve('C:/Apps/arknights-live/resources/scripts/live-capture.ps1'));
-  assert.equal(p.capturerExe, path.resolve('C:/Apps/arknights-live/resources/bin/ak-cap.exe'));
-  assert.equal(p.winHelperExe, path.resolve('C:/Apps/arknights-live/resources/bin/ak-win.exe'));
-  assert.equal(p.updaterExe, path.resolve('C:/Apps/arknights-live/resources/bin/ak-updater.exe'));
-  assert.equal(p.manifestFile, path.resolve('C:/Apps/arknights-live/resources/app-manifest.json'));
-  assert.equal(p.updatesDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-live/updates'));
-  assert.equal(p.watchWindowScript, path.resolve('C:/Apps/arknights-live/resources/scripts/watch-window.ps1'));
-  assert.equal(p.simWorkerHostScript, path.resolve('C:/Apps/arknights-live/resources/scripts/sim-worker-host.mjs'));
-  assert.equal(p.recordsDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-live/records'));
-  assert.equal(p.exportsDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-live/exports'));
-  assert.equal(p.logsDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-live/logs'));
-  assert.equal(p.selftestDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-live/selftest'));
-  assert.equal(p.spRoot, path.resolve('C:/Apps/arknights-live/resources/vendor/stronghold-sim'));
+  assert.equal(p.dataDir, path.resolve('C:/Apps/arknights-zzz/resources/app/data'));
+  assert.equal(p.rendererDir, path.resolve('C:/Apps/arknights-zzz/resources/app/renderer'));
+  assert.equal(p.runtimeRoot, path.resolve('C:/Apps/arknights-zzz/resources'));
+  assert.equal(p.assetsDir, path.resolve('C:/Apps/arknights-zzz/resources/assets'));
+  assert.equal(p.liveCaptureScript, path.resolve('C:/Apps/arknights-zzz/resources/scripts/live-capture.ps1'));
+  assert.equal(p.capturerExe, path.resolve('C:/Apps/arknights-zzz/resources/bin/ak-cap.exe'));
+  assert.equal(p.winHelperExe, path.resolve('C:/Apps/arknights-zzz/resources/bin/ak-win.exe'));
+  assert.equal(p.updaterExe, path.resolve('C:/Apps/arknights-zzz/resources/bin/ak-updater.exe'));
+  assert.equal(p.manifestFile, path.resolve('C:/Apps/arknights-zzz/resources/app-manifest.json'));
+  assert.equal(p.updatesDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-zzz/updates'));
+  assert.equal(p.watchWindowScript, path.resolve('C:/Apps/arknights-zzz/resources/scripts/watch-window.ps1'));
+  assert.equal(p.simWorkerHostScript, path.resolve('C:/Apps/arknights-zzz/resources/scripts/sim-worker-host.mjs'));
+  assert.equal(p.recordsDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-zzz/records'));
+  assert.equal(p.exportsDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-zzz/exports'));
+  assert.equal(p.logsDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-zzz/logs'));
+  assert.equal(p.selftestDir, path.resolve('C:/Users/demo/AppData/Roaming/arknights-zzz/selftest'));
+  assert.equal(p.spRoot, path.resolve('C:/Apps/arknights-zzz/resources/vendor/stronghold-sim'));
 }
 
 // 2b) 桌面、安装目录、用户数据中的外部仓库不得自动覆盖发行版内核。
 {
   const existing = new Set([
-    path.resolve('C:/Apps/arknights-live/Stronghold-Protocol/server/data.js'),
+    path.resolve('C:/Apps/arknights-zzz/Stronghold-Protocol/server/data.js'),
     path.resolve('C:/Apps/Stronghold-Protocol/server/data.js'),
-    path.resolve('C:/Users/demo/AppData/Roaming/arknights-live/Stronghold-Protocol/server/data.js'),
-    path.resolve('C:/Apps/arknights-live/resources/vendor/stronghold-sim/server/data.js'),
+    path.resolve('C:/Users/demo/AppData/Roaming/arknights-zzz/Stronghold-Protocol/server/data.js'),
+    path.resolve('C:/Apps/arknights-zzz/resources/vendor/stronghold-sim/server/data.js'),
   ]);
   const opts = {
     isPackaged: true,
-    appRoot: 'C:/Apps/arknights-live/resources/app.asar',
-    resourcesPath: 'C:/Apps/arknights-live/resources',
-    exeDir: 'C:/Apps/arknights-live',
-    userDataDir: 'C:/Users/demo/AppData/Roaming/arknights-live',
+    appRoot: 'C:/Apps/arknights-zzz/resources/app.asar',
+    resourcesPath: 'C:/Apps/arknights-zzz/resources',
+    exeDir: 'C:/Apps/arknights-zzz',
+    userDataDir: 'C:/Users/demo/AppData/Roaming/arknights-zzz',
     env: {},
     existsSync: (f) => existing.has(path.resolve(f)),
   };
-  const builtin = path.resolve('C:/Apps/arknights-live/resources/vendor/stronghold-sim');
+  const builtin = path.resolve('C:/Apps/arknights-zzz/resources/vendor/stronghold-sim');
   const external = path.resolve('C:/Apps/Stronghold-Protocol');
   assert.equal(resolveAppPaths(opts).spRoot, builtin);
   assert.equal(resolveAppPaths({ ...opts, env: { SP_ROOT: external } }).spRoot, external);
@@ -92,10 +92,10 @@ const { inspectAssetsHealth, resolveAppPaths } = require('../dist/main/paths');
 {
   const p = resolveAppPaths({
     isPackaged: true,
-    appRoot: 'C:/Apps/arknights-live/resources/app.asar',
-    resourcesPath: 'C:/Apps/arknights-live/resources',
-    exeDir: 'C:/Apps/arknights-live',
-    userDataDir: 'C:/Users/demo/AppData/Roaming/arknights-live',
+    appRoot: 'C:/Apps/arknights-zzz/resources/app.asar',
+    resourcesPath: 'C:/Apps/arknights-zzz/resources',
+    exeDir: 'C:/Apps/arknights-zzz',
+    userDataDir: 'C:/Users/demo/AppData/Roaming/arknights-zzz',
     env: {
       AK_DATA_DIR: 'E:/MyData',
     },

@@ -7,11 +7,11 @@
  *     --base-manifest <file>     旧版 app-manifest.json（可选；提供时自动比对 sim 与 assets 差异并记录 removedFiles）
  *     --include-sim              包含推演核心（默认开启）
  *     --code-only                仅打包代码/UI/脚本/工具（不含 vendor/stronghold-sim 与 assets，体积 < 1.2 MB）
- *     --out <zipPath>            自定义输出路径（默认 release/arknights-live-<ver>-patch-win-x64.zip）
+ *     --out <zipPath>            自定义输出路径（默认 release/arknights-zzz-<ver>-patch-win-x64.zip）
  *     --force-electron-mismatch  忽略 base-manifest 与当前 electronVersion 不一致错误
  *
  * 老玩家手工升级方式：
- *   直接将补丁包解压覆盖到旧版 `arknights-live` 根目录即可（包内根路径为 `resources/...`）。
+ *   直接将补丁包解压覆盖到旧版 `arknights-zzz` 根目录即可（包内根路径为 `resources/...`）。
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -240,8 +240,8 @@ function buildPatch(opts = {}) {
   });
 
   const defaultName = opts.codeOnly
-    ? `arknights-live-${curManifest.appVersion}-code-patch-win-${curManifest.arch || 'x64'}.zip`
-    : `arknights-live-${curManifest.appVersion}-patch-win-${curManifest.arch || 'x64'}.zip`;
+    ? `arknights-zzz-${curManifest.appVersion}-code-patch-win-${curManifest.arch || 'x64'}.zip`
+    : `arknights-zzz-${curManifest.appVersion}-patch-win-${curManifest.arch || 'x64'}.zip`;
   const outZip = path.resolve(opts.out || path.join(root, 'release', defaultName));
 
   writeZipFile(outZip, entries);

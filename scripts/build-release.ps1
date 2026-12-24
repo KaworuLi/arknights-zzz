@@ -289,10 +289,10 @@ try {
         throw "未找到 $ElectronExe，请先在仓库根目录运行 npm install。"
     }
 
-    $running = @(Get-Process -Name 'arknights-live' -ErrorAction SilentlyContinue)
+    $running = @(Get-Process -Name 'arknights-zzz' -ErrorAction SilentlyContinue)
     if ($running.Count -gt 0) {
         $pids = ($running | ForEach-Object { $_.Id }) -join ', '
-        throw "检测到 arknights-live.exe 正在运行（PID: $pids），会锁死 release\win-unpacked 文件。请先关闭程序后重试。"
+        throw "检测到 arknights-zzz.exe 正在运行（PID: $pids），会锁死 release\win-unpacked 文件。请先关闭程序后重试。"
     }
     Write-Host '  [OK] Electron 运行时就绪，无进程占用冲突' -ForegroundColor Green
 
@@ -422,7 +422,7 @@ try {
     Write-Step 6 $totalSteps '交付物完整性校验与产物汇总'
 
     $requiredFiles = @(
-        'arknights-live.exe',
+        'arknights-zzz.exe',
         'resources\app\dist\main\main.js',
         'resources\app\dist\build-features.json',
         'resources\app\dist\ui\studio\index.html',
@@ -476,7 +476,7 @@ try {
     }
     Write-Host ''
     Write-Host '使用提示：' -ForegroundColor DarkGray
-    Write-Host '  - 本地直接验证：双击 release\win-unpacked\arknights-live.exe' -ForegroundColor DarkGray
+    Write-Host '  - 本地直接验证：双击 release\win-unpacked\arknights-zzz.exe' -ForegroundColor DarkGray
     Write-Host '  - 新玩家分发  ：发送完整便携 .zip（解压即用）或 -setup.exe 安装程序' -ForegroundColor DarkGray
     Write-Host '  - 老玩家热升  ：发送 -patch.zip，直接解压覆盖旧版根目录即可升级' -ForegroundColor DarkGray
 
@@ -492,7 +492,7 @@ try {
     Write-Host ("  原因：{0}" -f $_.Exception.Message) -ForegroundColor Red
     Write-Host ''
     Write-Host '常见排查：' -ForegroundColor Yellow
-    Write-Host '  1. 若提示文件占用/EBUSY，请先关闭正在运行的 arknights-live.exe（或等 Windows 安全中心扫描结束后重试）。' -ForegroundColor DarkGray
+    Write-Host '  1. 若提示文件占用/EBUSY，请先关闭正在运行的 arknights-zzz.exe（或等 Windows 安全中心扫描结束后重试）。' -ForegroundColor DarkGray
     Write-Host '  2. 若编译或自检失败，请先查看上方红色报错行定位对应脚本或代码。' -ForegroundColor DarkGray
 } finally {
     Pop-Location

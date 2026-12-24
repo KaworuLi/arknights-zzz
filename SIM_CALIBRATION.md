@@ -74,7 +74,7 @@ npm run test:sim-calibration
 # 全量构建
 npm run build
 
-# 读取账本；默认会尝试源码根目录和 %APPDATA%/arknights-live
+# 读取账本；默认会尝试源码根目录和 %APPDATA%/arknights-zzz
 npm run sim:calibration -- --file D:\path\to\sim-calibration.jsonl
 npm run sim:calibration -- --json --file D:\path\to\sim-calibration.jsonl
 ```

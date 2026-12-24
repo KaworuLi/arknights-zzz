@@ -391,13 +391,13 @@ async function run() {
     assert(afterCheckEnv.QUARK_COOKIE.includes('__puus=rotated_puus_2'), 'check-auth 轮换的 __puus 应自动持久化到 .env.release');
 
     // 准备模拟发版文件：1 个 10 KB 多分片 zip + 1 个秒传文件 + 1 个 SHA256SUMS.txt
-    const patchFile = path.join(tmpDir, 'arknights-live-0.2.8-patch-win-x64.zip');
-    const rapidFile = path.join(tmpDir, 'arknights-live-0.2.8-win-x64.zip');
+    const patchFile = path.join(tmpDir, 'arknights-zzz-0.2.8-patch-win-x64.zip');
+    const rapidFile = path.join(tmpDir, 'arknights-zzz-0.2.8-win-x64.zip');
     const sumsFile = path.join(tmpDir, 'SHA256SUMS.txt');
 
     const patchBuf = crypto.randomBytes(10240);
     const rapidBuf = Buffer.from('rapid-upload-test-payload-0.2.8');
-    const sumsBuf = Buffer.from('deadbeef  arknights-live-0.2.8-patch-win-x64.zip\n');
+    const sumsBuf = Buffer.from('deadbeef  arknights-zzz-0.2.8-patch-win-x64.zip\n');
     fs.writeFileSync(patchFile, patchBuf);
     fs.writeFileSync(rapidFile, rapidBuf);
     fs.writeFileSync(sumsFile, sumsBuf);
@@ -420,8 +420,8 @@ async function run() {
     assert.equal(dryRes.files.length, 3);
 
     // 6) 真实全链路上传（含中文友好命名 + 根目录指引 txt + 多分片直传 + 秒传 + 分享链接 + __puus 自动续期）
-    const expectedPatchName = formatFriendlyQuarkFileName('arknights-live-0.2.8-patch-win-x64.zip');
-    const expectedFullName = formatFriendlyQuarkFileName('arknights-live-0.2.8-win-x64.zip');
+    const expectedPatchName = formatFriendlyQuarkFileName('arknights-zzz-0.2.8-patch-win-x64.zip');
+    const expectedFullName = formatFriendlyQuarkFileName('arknights-zzz-0.2.8-win-x64.zip');
     const expectedGuide = buildQuarkGuideFile('0.2.8');
     assert(expectedPatchName.startsWith('【增量补丁'));
     assert(expectedFullName.startsWith('【完整包'));

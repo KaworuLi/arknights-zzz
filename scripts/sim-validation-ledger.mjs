@@ -2,7 +2,7 @@
  * 模拟器对局校验台账管理工具（npm run sim:ledger）
  *
  * 维护本地结构化台账 debug/sim-validation-ledger.json 与可读仪表盘 debug/sim-validation-ledger.md：
- *   - 自动扫描 3 个录包目录（records/、debug/、AppData/Roaming/arknights-live/records/）并提取元信息
+ *   - 自动扫描 3 个录包目录（records/、debug/、AppData/Roaming/arknights-zzz/records/）并提取元信息
  *   - 自动吸收常规回归基线（debug/sim-baseline.json）与 Boss 评测基线（debug/boss-baseline.json）
  *   - 区分“自动基线跑分 (baseline_only)”与“深度人工审计 (audited / partial)”，保留历史审计结论、关联修复与未闭环问题
  *

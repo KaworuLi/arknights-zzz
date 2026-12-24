@@ -54,9 +54,9 @@ const DEFAULT_TIMEOUT_MS = 60_000;
 const DEFAULT_UPLOAD_RETRIES = 3;
 
 const RELEASE_FILE_PATTERNS = [
-  /^arknights-live-.*-win-x64\.zip$/i,
-  /^arknights-live-.*-patch-win-x64\.zip$/i,
-  /^arknights-live-.*-win-x64-setup\.exe$/i,
+  /^arknights-zzz-.*-win-x64\.zip$/i,
+  /^arknights-zzz-.*-patch-win-x64\.zip$/i,
+  /^arknights-zzz-.*-win-x64-setup\.exe$/i,
   /^SHA256SUMS\.txt$/i,
 ];
 
@@ -64,13 +64,13 @@ export const QUARK_GUIDE_FILE_RE = /^【当前最新v[^】]+】.*\.txt$/;
 
 export function formatFriendlyQuarkFileName(fileName) {
   const base = path.basename(String(fileName || '').trim());
-  if (/^arknights-live-.*-patch-win-x64\.zip$/i.test(base)) {
+  if (/^arknights-zzz-.*-patch-win-x64\.zip$/i.test(base)) {
     return `【增量补丁-仅同底座手动覆盖】${base}`;
   }
-  if (/^arknights-live-.*-win-x64\.zip$/i.test(base)) {
+  if (/^arknights-zzz-.*-win-x64\.zip$/i.test(base)) {
     return `【完整包-推荐】${base}`;
   }
-  if (/^arknights-live-.*-win-x64-setup\.exe$/i.test(base)) {
+  if (/^arknights-zzz-.*-win-x64-setup\.exe$/i.test(base)) {
     return `【安装向导】${base}`;
   }
   return base;
@@ -86,7 +86,7 @@ export function buildQuarkGuideFile(version) {
     `Arknights Live（卫戍协议实时助手）当前最新版本：v${ver}`,
     '',
     '下载与升级指引：',
-    `1. 新玩家 / 首次使用：进入 v${ver} 文件夹，下载「【完整包-推荐】」压缩包，解压后双击 arknights-live.exe 即可使用。`,
+    `1. 新玩家 / 首次使用：进入 v${ver} 文件夹，下载「【完整包-推荐】」压缩包，解压后双击 arknights-zzz.exe 即可使用。`,
     '2. v0.2.x 老玩家：因 v0.3.0 新增复盘图标并重设了增量基线，请下载一次完整包解压使用（个人对局记录与设置保存在系统用户目录，不会被覆盖）。',
     '3. v0.3.0 及以上老玩家：推荐直接在软件内「设置 -> 软件更新」一键在线更新（国内直连免梯子）；如需手动覆盖，也可下载同版本的「【增量补丁】」解压覆盖旧目录。',
     '',
@@ -986,9 +986,9 @@ export function collectDefaultReleaseFiles(projectRoot, version) {
     if (fromUpload.length > 0) return { files: fromUpload, tempDir: null };
   }
   const candidates = [
-    path.join(releaseDir, `arknights-live-${version}-win-x64.zip`),
-    path.join(releaseDir, `arknights-live-${version}-patch-win-x64.zip`),
-    path.join(releaseDir, `arknights-live-${version}-win-x64-setup.exe`),
+    path.join(releaseDir, `arknights-zzz-${version}-win-x64.zip`),
+    path.join(releaseDir, `arknights-zzz-${version}-patch-win-x64.zip`),
+    path.join(releaseDir, `arknights-zzz-${version}-win-x64-setup.exe`),
     path.join(releaseDir, 'SHA256SUMS.txt'),
   ].filter((p) => fs.existsSync(p));
   return { files: candidates, tempDir: null };

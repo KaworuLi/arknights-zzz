@@ -7,7 +7,7 @@
   并边抓边写 battle.pcapng：不修改 hosts、不装根证书、不拦截 HTTPS、不插进游戏链路。
   对局开局/结束由主进程直接从战斗服 TCP 协议判定，收尾靠会话目录里的 live.stop 文件。
 
-  用法（由 arknights-live 以管理员身份拉起）：
+  用法（由 arknights-zzz 以管理员身份拉起）：
     powershell -ExecutionPolicy Bypass -File scripts\live-capture.ps1 `
         -Tag <会话标签> -Out <会话目录> -IfIndex <网卡序号> [-InterfaceName <NPF设备名>] `
         [-Ports "6000-6009,6100-6109"] [-Capturer <ak-cap.exe|dumpcap.exe>]

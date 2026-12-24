@@ -1,6 +1,6 @@
 appId: com.arknights.live.sidebar
 productName: Arknights Live
-copyright: Copyright (c) 2026 arknights-live contributors
+copyright: Copyright (c) 2026 arknights-zzz contributors
 
 directories:
   output: release
@@ -52,7 +52,7 @@ extraResources:
     to: LICENSE
 
 win:
-  executableName: arknights-live
+  executableName: arknights-zzz
   icon: build/icon.ico
   target:
     - target: zip

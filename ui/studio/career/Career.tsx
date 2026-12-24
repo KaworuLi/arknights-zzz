@@ -32,7 +32,7 @@ function dateLabel(date: string) {
   return date;
 }
 const blank = { mode: '', strategy: '', difficulty: '' };
-const LIST_KEY = 'arknights-live:match-list';
+const LIST_KEY = 'arknights-zzz:match-list';
 const narrowQuery = window.matchMedia('(max-width: 1110px)');
 function readListOpen() {
   try {

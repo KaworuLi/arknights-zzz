@@ -36,9 +36,9 @@ declare global {
   }
 }
 
-const DEV_MODE_KEY = 'arknights-live:dev-mode';
-const CAPTURE_BACKEND_KEY = 'arknights-live:capture-backend';
-const CAPTURE_NIC_KEY = 'arknights-live:capture-nic';
+const DEV_MODE_KEY = 'arknights-zzz:dev-mode';
+const CAPTURE_BACKEND_KEY = 'arknights-zzz:capture-backend';
+const CAPTURE_NIC_KEY = 'arknights-zzz:capture-nic';
 
 function readDevMode(): boolean {
   try {

@@ -341,14 +341,14 @@ async function run() {
           label: '腾讯云 COS（国内高速）',
           manifestUrl: `${cosServer.baseUrl}/stable/v0.3.1/app-manifest.json`,
           filesBaseUrl: `${cosServer.baseUrl}/stable/files`,
-          patchZipUrl: `${cosServer.baseUrl}/stable/v0.3.1/arknights-live-0.3.1-patch-win-x64.zip`,
+          patchZipUrl: `${cosServer.baseUrl}/stable/v0.3.1/arknights-zzz-0.3.1-patch-win-x64.zip`,
         },
         {
           id: 'r2',
           label: 'Cloudflare R2（备用源）',
           manifestUrl: `${r2Server.baseUrl}/stable/v0.3.1/app-manifest.json`,
           filesBaseUrl: `${r2Server.baseUrl}/stable/files`,
-          patchZipUrl: `${r2Server.baseUrl}/stable/v0.3.1/arknights-live-0.3.1-patch-win-x64.zip`,
+          patchZipUrl: `${r2Server.baseUrl}/stable/v0.3.1/arknights-zzz-0.3.1-patch-win-x64.zip`,
         },
       ],
       manifestSha256: remoteM.sha256,
@@ -377,7 +377,7 @@ async function run() {
         updaterExe: fs.existsSync(path.join(PROJECT_ROOT, 'bin', 'ak-updater.exe'))
           ? path.join(PROJECT_ROOT, 'bin', 'ak-updater.exe')
           : stubUpdaterExe,
-        restartExe: path.join(workDir, 'install', 'arknights-live.exe'),
+        restartExe: path.join(workDir, 'install', 'arknights-zzz.exe'),
         latestUrls: [`${r2Server.baseUrl}/stable/latest.json`],
         isLiveActive: () => liveActive,
         quitApp: () => {
@@ -558,11 +558,11 @@ async function run() {
           label: 'Cloudflare R2（备用源）',
           manifestUrl: `${r2Server.baseUrl}/stable/v0.3.2/app-manifest.json`,
           filesBaseUrl: `${r2Server.baseUrl}/stable/files`,
-          patchZipUrl: `${r2Server.baseUrl}/stable/v0.3.2/arknights-live-0.3.2-patch-win-x64.zip`,
+          patchZipUrl: `${r2Server.baseUrl}/stable/v0.3.2/arknights-zzz-0.3.2-patch-win-x64.zip`,
         },
       ],
       patchZip: {
-        url: `${r2Server.baseUrl}/stable/v0.3.2/arknights-live-0.3.2-patch-win-x64.zip`,
+        url: `${r2Server.baseUrl}/stable/v0.3.2/arknights-zzz-0.3.2-patch-win-x64.zip`,
         size: currentPatchZipBuf.length,
         sha256: sha256(currentPatchZipBuf),
       },

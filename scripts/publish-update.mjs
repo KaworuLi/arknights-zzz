@@ -5,7 +5,7 @@
  *   - 远端内容寻址目录：
  *       <channel>/files/<sha256>                             不可变内容寻址单文件（跨版本自动去重）
  *       <channel>/v<ver>/app-manifest.json                   该版本完整文件清单
- *       <channel>/v<ver>/arknights-live-<ver>-patch-win-x64.zip  轻量增量补丁包
+ *       <channel>/v<ver>/arknights-zzz-<ver>-patch-win-x64.zip  轻量增量补丁包
  *       <channel>/latest.json                                总控入口（最后上传，保证原子切换）
  *   - COS 硬保护：默认严禁向腾讯云 COS 上传 > 16 MiB 对象或完整便携包（*-win-x64.zip / *-setup.exe），
  *     完整包仅通过夸克网盘（QUARK_SHARE_URL）与 GitHub Releases 分发，避免 COS 流量误烧。
@@ -35,7 +35,7 @@ const DEFAULT_TIMEOUT_MS = 60_000;
 const DEFAULT_MIN_AUTO_UPDATE_VERSION = '0.3.0';
 const GITHUB_RELEASES_BASE = 'https://github.com/KaworuLi/arknights-zzz/releases/tag';
 
-const FORBIDDEN_COS_KEY_RE = /(?:^|\/)(?:arknights-live-[^/]+-win-x64(?:-setup\.exe|\.zip))$/i;
+const FORBIDDEN_COS_KEY_RE = /(?:^|\/)(?:arknights-zzz-[^/]+-win-x64(?:-setup\.exe|\.zip))$/i;
 
 function isPlaceholder(v) {
   const s = String(v || '').trim();
@@ -436,7 +436,7 @@ export function buildLatestJson({
   const version = manifest.appVersion;
   const verPrefix = `${channel}/v${version}`;
   const filesPrefix = `${channel}/files`;
-  const patchName = patchZipInfo?.fileName || `arknights-live-${version}-patch-win-x64.zip`;
+  const patchName = patchZipInfo?.fileName || `arknights-zzz-${version}-patch-win-x64.zip`;
 
   const sources = clients.map((c) => {
     const base = trimTrailingSlash(c.publicBaseUrl);
@@ -626,7 +626,7 @@ export async function publishUpdate(opts = {}) {
   }
 
   // 可选补丁包与完整包元信息（完整包绝不上传到 COS/R2，仅记录下载链接与校验值）
-  const defaultPatchPath = path.join(projectRoot, 'release', `arknights-live-${version}-patch-win-x64.zip`);
+  const defaultPatchPath = path.join(projectRoot, 'release', `arknights-zzz-${version}-patch-win-x64.zip`);
   let patchZipPath = '';
   if (opts.patchZipPath) {
     patchZipPath = path.resolve(opts.patchZipPath);
@@ -647,7 +647,7 @@ export async function publishUpdate(opts = {}) {
     };
   }
 
-  const defaultPortablePath = path.join(projectRoot, 'release', `arknights-live-${version}-win-x64.zip`);
+  const defaultPortablePath = path.join(projectRoot, 'release', `arknights-zzz-${version}-win-x64.zip`);
   let portableZipPath = '';
   if (opts.portableZipPath) {
     portableZipPath = path.resolve(opts.portableZipPath);
@@ -868,7 +868,7 @@ function printHelp() {
   --targets <cos,r2>              指定发布目标（默认自动使用已配置的 COS 与 R2）
   --channel <name>                发布通道（默认 stable）
   --resources <dir>               源 resources 目录（默认 release/win-unpacked/resources）
-  --patch-zip <file>              增量补丁包路径（默认自动定位 release/arknights-live-<ver>-patch-win-x64.zip）
+  --patch-zip <file>              增量补丁包路径（默认自动定位 release/arknights-zzz-<ver>-patch-win-x64.zip）
   --portable-zip <file>           完整便携包路径（仅用于计算 latest.json 的 size/sha256，绝不上传至 COS/R2）
   --min-auto-update-version <ver> 允许在线增量更新的最低旧版本号（默认 0.3.0）
   --concurrency <n>               并发上传数（默认 6）
