@@ -1,5 +1,5 @@
 /**
- * 生成 Arknights Live 专属应用图标：
+ * 生成 Arknights Zzz 专属应用图标：
  *  - assets/app-icon.png  （256×256，供 BrowserWindow 运行时任务栏/标题栏图标使用）
  *  - build/icon.ico       （16/24/32/48/64/128/256 多尺寸 Windows ICO，供 electron-builder 嵌入 exe 与安装包）
  *

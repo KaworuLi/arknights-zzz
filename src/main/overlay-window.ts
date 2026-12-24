@@ -793,7 +793,7 @@ export class OverlayController {
         alwaysOnTop: true,
         skipTaskbar: true,
         autoHideMenuBar: true,
-        title: 'Arknights Live Overlay',
+        title: 'Arknights Zzz Overlay',
         webPreferences: {
           preload: this.opts.overlayPreload,
           contextIsolation: true,
@@ -833,7 +833,7 @@ export class OverlayController {
         alwaysOnTop: true,
         skipTaskbar: true,
         autoHideMenuBar: true,
-        title: 'Arknights Live Side Rail',
+        title: 'Arknights Zzz Side Rail',
         webPreferences: {
           preload: this.opts.railPreload,
           contextIsolation: true,

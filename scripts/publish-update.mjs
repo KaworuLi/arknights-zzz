@@ -460,7 +460,7 @@ export function buildLatestJson({
     arch: manifest.arch || 'x64',
     publishedAt,
     ...(manifest.simUpstream ? { simUpstream: manifest.simUpstream } : {}),
-    releaseNotes: releaseNotes.length > 0 ? releaseNotes : [`Arknights Live v${version} 常规更新`],
+    releaseNotes: releaseNotes.length > 0 ? releaseNotes : [`Arknights Zzz v${version} 常规更新`],
     ...(typeof releaseNotesMarkdown === 'string' && releaseNotesMarkdown.trim()
       ? { releaseNotesMarkdown: releaseNotesMarkdown.trim() }
       : {}),

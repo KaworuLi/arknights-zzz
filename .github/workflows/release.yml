@@ -379,7 +379,7 @@ jobs:
           $quarkLine = if ($quarkShareUrl) { "`n- **国内高速镜像（夸克网盘，免梯子）**：[$quarkShareUrl]($quarkShareUrl)（进入 ``v$ver`` 目录下载）" } else { "" }
 
           $notes = @"
-          ## Arknights Live $tag
+          ## Arknights Zzz $tag
 
           - **构建通道**：$channelText（Windows x64）
           - **Electron 运行时**：``$electronVer``
@@ -420,7 +420,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $tag = "${{ steps.meta.outputs.tag }}"
-          $title = "Arknights Live $tag"
+          $title = "Arknights Zzz $tag"
           $notesFile = "release\release-notes.md"
           $assets = @(Get-ChildItem -Path "release\upload" -File | ForEach-Object { $_.FullName })
 

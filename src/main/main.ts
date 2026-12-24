@@ -225,13 +225,13 @@ function refreshTrayMenu(): void {
   const running = Boolean(live || overlayController?.isActive());
   const statusText = live
     ? liveStatus?.phase === 'playing'
-      ? `Arknights Live · 对局监听中 (${liveStatus.frames} 帧)`
-      : 'Arknights Live · 监听等待开局'
+      ? `Arknights Zzz · 对局监听中 (${liveStatus.frames} 帧)`
+      : 'Arknights Zzz · 监听等待开局'
     : overlayController?.isActive()
-      ? 'Arknights Live · 悬浮跟随中'
+      ? 'Arknights Zzz · 悬浮跟随中'
       : liveStatus?.phase === 'error'
-        ? 'Arknights Live · 启动失败'
-        : 'Arknights Live · 待机';
+        ? 'Arknights Zzz · 启动失败'
+        : 'Arknights Zzz · 待机';
   tray.setToolTip(`${statusText}（点击打开主面板）`);
   const menu = Menu.buildFromTemplate([
     {
@@ -294,7 +294,7 @@ function createWindow(): void {
     minHeight,
     maximizable: true,
     autoHideMenuBar: true,
-    title: 'Arknights Live',
+    title: 'Arknights Zzz',
     titleBarStyle: 'hidden',
     titleBarOverlay: {
       color: '#0e1012',

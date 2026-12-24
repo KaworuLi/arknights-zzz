@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
   <assemblyIdentity version="1.0.0.0" processorArchitecture="amd64" name="ArknightsLive.AkUpdater" type="win32"/>
-  <description>Arknights Live Atomic Incremental Update Applier</description>
+  <description>Arknights Zzz Atomic Incremental Update Applier</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>
       <requestedPrivileges>

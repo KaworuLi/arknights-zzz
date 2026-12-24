@@ -1,5 +1,5 @@
 appId: com.arknights.live.sidebar
-productName: Arknights Live
+productName: Arknights Zzz
 copyright: Copyright (c) 2026 arknights-zzz contributors
 
 directories:
@@ -68,7 +68,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Arknights Live
+  shortcutName: Arknights Zzz
   installerIcon: build/icon.ico
   uninstallerIcon: build/icon.ico
   installerHeaderIcon: build/icon.ico

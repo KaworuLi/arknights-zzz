@@ -126,7 +126,7 @@ export function UpdateBar({
         {status === 'applying' && (
           <>
             <strong>正在启动更新程序并退出…</strong>
-            <span class="st-update-note">替换完成后将自动重新打开 Arknights Live</span>
+            <span class="st-update-note">替换完成后将自动重新打开 Arknights Zzz</span>
           </>
         )}
         {isErrorVisible && (

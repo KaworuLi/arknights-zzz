@@ -1,6 +1,6 @@
 <div align="center">
 
-# Arknights Live
+# Arknights Zzz
 
 **《明日方舟》「卫戍协议」对局实时悬浮层、旁路记录回放与战前战斗推演助手**
 

@@ -83,7 +83,7 @@ export function buildQuarkGuideFile(version) {
       ? `【当前最新v${ver}】新玩家和v0.2老版请进v${ver}下完整包，后续可软件内一键更新.txt`
       : `【当前最新v${ver}】新玩家进v${ver}下完整包，v0.3.0起老版可在软件内一键更新.txt`;
   const lines = [
-    `Arknights Live（卫戍协议实时助手）当前最新版本：v${ver}`,
+    `Arknights Zzz（卫戍协议实时助手）当前最新版本：v${ver}`,
     '',
     '下载与升级指引：',
     `1. 新玩家 / 首次使用：进入 v${ver} 文件夹，下载「【完整包-推荐】」压缩包，解压后双击 arknights-zzz.exe 即可使用。`,
@@ -347,7 +347,7 @@ function writeQrHtmlPreview(qrSvg, qrUrl) {
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>夸克网盘扫码登录 - Arknights Live</title>
+<title>夸克网盘扫码登录 - Arknights Zzz</title>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
          background: #0f172a; color: #e2e8f0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
@@ -919,7 +919,7 @@ export class QuarkClient {
       method: 'POST',
       body: {
         fid_list: fidList.map((id) => String(id)),
-        title: String(title || 'Arknights Live'),
+        title: String(title || 'Arknights Zzz'),
         url_type: passcode ? 2 : 1,
         passcode: passcode || undefined,
         expired_type: 1, // 1 = 永久有效
@@ -1228,7 +1228,7 @@ export async function publishToQuark(opts = {}) {
 
     let createdShare = null;
     if (createShare) {
-      createdShare = await client.createShareLink([targetFid], `Arknights Live v${version}`);
+      createdShare = await client.createShareLink([targetFid], `Arknights Zzz v${version}`);
       log(`[OK] 本版本分享链接: ${createdShare.shareUrl}${createdShare.passcode ? ` (提取码: ${createdShare.passcode})` : ''}`);
     }
 

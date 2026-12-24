@@ -389,7 +389,7 @@ export function Career(props: Props) {
           <div class="topbar-left">
             <a class="topbar-brand" onClick={() => setPage('总览')}>
               <span class="brand-mark brand-mark-sm">卫</span>
-              <b class="brand-title">Arknights Live</b>
+              <b class="brand-title">Arknights Zzz</b>
               {l.appInfo?.version && <span class="brand-ver">v{l.appInfo.version}</span>}
             </a>
             <nav class="top-nav">

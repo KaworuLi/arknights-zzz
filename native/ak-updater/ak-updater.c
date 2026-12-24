@@ -1,5 +1,5 @@
 /*
- * ak-updater.c — Arknights Live 原生退出后增量更新替换与回滚器（Windows x64, C11）
+ * ak-updater.c — Arknights Zzz 原生退出后增量更新替换与回滚器（Windows x64, C11）
  *
  * 设计目标：
  *   1. 零 PowerShell / 零 .ps1 脚本 / 零外部 DLL，仅调用 Win32 kernel32 + shell32 Unicode API；

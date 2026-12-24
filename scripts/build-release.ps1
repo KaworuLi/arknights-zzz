@@ -1,7 +1,7 @@
 ﻿#requires -version 5
 <#
 ================================================================================
-  Arknights Live（明日方舟卫戍协议实时记录侧栏）— 交互式手动打包脚本
+  Arknights Zzz（明日方舟卫戍协议实时记录侧栏）— 交互式手动打包脚本
 ================================================================================
 
   【使用方式】
@@ -94,7 +94,7 @@ function Show-InteractiveWizard {
     while ($true) {
         Write-Host ''
         Write-Host '========================================================================' -ForegroundColor Cyan
-        Write-Host ("  Arknights Live v{0} — 手动发布打包向导" -f $AppVersion) -ForegroundColor Cyan
+        Write-Host ("  Arknights Zzz v{0} — 手动发布打包向导" -f $AppVersion) -ForegroundColor Cyan
         Write-Host ("  项目目录：{0}" -f $Root) -ForegroundColor DarkGray
         Write-Host '========================================================================' -ForegroundColor Cyan
         Write-Host '提示：每个步骤直接按【回车】即可采用括号里的默认值。' -ForegroundColor DarkGray
@@ -231,7 +231,7 @@ function Invoke-ElectronNode([string]$ScriptFile, [string[]]$ScriptArgs = @(), [
 
 if ($Help) {
     Write-Host ''
-    Write-Host 'Arknights Live — 交互式手动发布打包脚本' -ForegroundColor Cyan
+    Write-Host 'Arknights Zzz — 交互式手动发布打包脚本' -ForegroundColor Cyan
     Write-Host '  直接双击根目录 pack-release.bat，或在 PowerShell 运行 .\scripts\build-release.ps1 即可进入交互选择菜单。'
     Write-Host '  打包结束（无论成功或失败）都会自动停留展示结果，按回车后退出。'
     Write-Host ''
@@ -276,7 +276,7 @@ try {
 
     Write-Host ''
     Write-Host '====================================================================' -ForegroundColor Green
-    Write-Host ("  开始执行 Arknights Live v{0} 打包  |  目标: {1}  |  模式: {2}" -f $AppVersion, $Target, $channelLabel) -ForegroundColor Green
+    Write-Host ("  开始执行 Arknights Zzz v{0} 打包  |  目标: {1}  |  模式: {2}" -f $AppVersion, $Target, $channelLabel) -ForegroundColor Green
     Write-Host ("  工作目录: {0}" -f $Root) -ForegroundColor DarkGray
     Write-Host '====================================================================' -ForegroundColor Green
 

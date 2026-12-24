@@ -78,7 +78,7 @@ export function UpdateNotesModal({
       <div class="st-modal-card st-update-modal" onClick={(e) => e.stopPropagation()}>
         <div class="st-modal-head">
           <div class="st-modal-title-wrap">
-            <h3>Arknights Live {ver} 更新公告</h3>
+            <h3>Arknights Zzz {ver} 更新公告</h3>
             <div class="st-modal-meta">
               {statusTag && <span class={`st-modal-badge is-${state.status}`}>{statusTag}</span>}
               {dateText && <span>发布于 {dateText}</span>}

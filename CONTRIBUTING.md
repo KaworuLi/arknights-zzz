@@ -1,6 +1,6 @@
 # 参与贡献（Contributing Guide）
 
-欢迎给 **Arknights Live** 提交 Bug 反馈、数据校正或 Pull Request！为了让评审更顺畅、减少反复返工，请先花 2 分钟过一遍以下约定。
+欢迎给 **Arknights Zzz** 提交 Bug 反馈、数据校正或 Pull Request！为了让评审更顺畅、减少反复返工，请先花 2 分钟过一遍以下约定。
 
 ---
 
@@ -12,7 +12,7 @@
 | **战斗模拟器机制修复**（干员技能、敌人/首领机制、盟约、伤害与攻速公式等） | **首选**：直接向上游 [sganggs/Stronghold-Protocol](https://github.com/sganggs/Stronghold-Protocol) 的 **`dev`** 分支提 PR<br>**次选（中转通道）**：向 [c-x-b/Stronghold-Protocol](https://github.com/c-x-b/Stronghold-Protocol) 的 **`live/sim-fixes`** 分支提 PR | **请勿在本仓库直接修改 `vendor/stronghold-sim/`**。该目录由 `npm run sync-sim` 从上游单向裁剪同步，直接修改会被下次同步覆盖且无法运行上游 6 版本 Golden 校验。 |
 
 ### 模拟器中转通道说明（`c-x-b/Stronghold-Protocol:live/sim-fixes`）
-如果你在使用 Arknights Live 时发现了模拟器机制问题、但不熟悉上游 6 版本 Golden 与 17 项 CI 流程，可以向中转分支提交：
+如果你在使用 Arknights Zzz 时发现了模拟器机制问题、但不熟悉上游 6 版本 Golden 与 17 项 CI 流程，可以向中转分支提交：
 - **一机制一原子 PR**：仅含纯代码改动与针对性单元测试，**不要包含 `test/golden/*.json` 改动**；
 - **附机制依据**：客户端配置表字段 / PRTS 原文 / 实机录屏或脱敏数值摘要（至少提供其一）；
 - 维护者会用本地实机录包跑全量回归，确认无回退后先同步进本仓库给玩家使用，并在补齐 6 版本 Golden 后转交上游 `dev`（PR 正文保留原实现贡献者署名）。

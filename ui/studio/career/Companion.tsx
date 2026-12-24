@@ -613,7 +613,7 @@ export function Settings({ children, ...props }: CompanionProps & { children?: C
         <div class="settings-card-head">
           <h2>数据与关于</h2>
           <span class="setting-desc" title={appInfo?.spSource}>
-            Arknights Live v{appInfo?.version ?? '—'}
+            Arknights Zzz v{appInfo?.version ?? '—'}
             {devFeatures && ' · 开发版'}
             {appInfo?.spCommit && ' · 模拟器 ' + appInfo.spCommit.slice(0, 7)}
           </span>
