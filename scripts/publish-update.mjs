@@ -33,7 +33,7 @@ const DEFAULT_CONCURRENCY = 6;
 const DEFAULT_RETRIES = 3;
 const DEFAULT_TIMEOUT_MS = 60_000;
 const DEFAULT_MIN_AUTO_UPDATE_VERSION = '0.3.0';
-const GITHUB_RELEASES_BASE = 'https://github.com/c-x-b/arknights-live/releases/tag';
+const GITHUB_RELEASES_BASE = 'https://github.com/KaworuLi/arknights-zzz/releases/tag';
 
 const FORBIDDEN_COS_KEY_RE = /(?:^|\/)(?:arknights-live-[^/]+-win-x64(?:-setup\.exe|\.zip))$/i;
 

@@ -8,7 +8,7 @@
 
 | 改动类型 | 目标仓库与分支 | 说明 |
 | :--- | :--- | :--- |
-| **主程序、UI、抓包、复盘、打包与脚本**（不改战斗推演内核） | 本仓库 `c-x-b/arknights-live`：<br>• 小修 / 独立改进 → **`main`**<br>• 大版本关联特性（如当前 v0.3.0 复盘/更新）→ 对应集成分支（如 **`feat/v0.3-career`**） | 超过 ~500 行或涉及界面结构调整的大改，建议先开 Issue 对齐交互与拆分方案（例如拆成「数据层 PR」+「UI 层 PR」）。 |
+| **主程序、UI、抓包、复盘、打包与脚本**（不改战斗推演内核） | 本仓库 `KaworuLi/arknights-zzz`：<br>• 小修 / 独立改进 → **`main`**<br>• 大版本关联特性（如当前 v0.3.0 复盘/更新）→ 对应集成分支（如 **`feat/v0.3-career`**） | 超过 ~500 行或涉及界面结构调整的大改，建议先开 Issue 对齐交互与拆分方案（例如拆成「数据层 PR」+「UI 层 PR」）。 |
 | **战斗模拟器机制修复**（干员技能、敌人/首领机制、盟约、伤害与攻速公式等） | **首选**：直接向上游 [sganggs/Stronghold-Protocol](https://github.com/sganggs/Stronghold-Protocol) 的 **`dev`** 分支提 PR<br>**次选（中转通道）**：向 [c-x-b/Stronghold-Protocol](https://github.com/c-x-b/Stronghold-Protocol) 的 **`live/sim-fixes`** 分支提 PR | **请勿在本仓库直接修改 `vendor/stronghold-sim/`**。该目录由 `npm run sync-sim` 从上游单向裁剪同步，直接修改会被下次同步覆盖且无法运行上游 6 版本 Golden 校验。 |
 
 ### 模拟器中转通道说明（`c-x-b/Stronghold-Protocol:live/sim-fixes`）

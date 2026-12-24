@@ -6,7 +6,7 @@
 
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=flat-square)](#快速上手普通玩家)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](./LICENSE)
-[![Release](https://img.shields.io/github/v/release/c-x-b/arknights-live?style=flat-square&label=release)](https://github.com/c-x-b/arknights-live/releases)
+[![Release](https://img.shields.io/github/v/release/KaworuLi/arknights-zzz?style=flat-square&label=release)](https://github.com/KaworuLi/arknights-zzz/releases)
 [![Sim Core](https://img.shields.io/badge/sim%20core-Stronghold--Protocol-orange?style=flat-square)](https://github.com/sganggs/Stronghold-Protocol)
 
 </div>
@@ -49,7 +49,7 @@
 
 ## 快速上手（普通玩家）
 
-1. **下载并运行（免装 Npcap 开箱即用）**：前往 [GitHub Releases](https://github.com/c-x-b/arknights-live/releases) 下载最新 `arknights-live-<ver>-win-x64.zip`，解压到任意非系统只读目录，双击运行 `arknights-live.exe`。Windows 10/11 未装 Npcap 时会自动使用系统内置原生免驱动抓包（如需更低高带宽负载，也可选装 [npcap.com](https://npcap.com/#download) 官方驱动，无需 Wireshark）。
+1. **下载并运行（免装 Npcap 开箱即用）**：前往 [GitHub Releases](https://github.com/KaworuLi/arknights-zzz/releases) 下载最新 `arknights-live-<ver>-win-x64.zip`，解压到任意非系统只读目录，双击运行 `arknights-live.exe`。Windows 10/11 未装 Npcap 时会自动使用系统内置原生免驱动抓包（如需更低高带宽负载，也可选装 [npcap.com](https://npcap.com/#download) 官方驱动，无需 Wireshark）。
 2. **开始监听**：打开《明日方舟》并进入卫戍协议，在 Studio 主界面点击 **「开始使用」**（确认一次 UAC 授权），悬浮层与侧栏会自动贴合游戏窗口；每局结束自动保存对局记录并继续待机等待下一局。
 
 ### 常用快捷键

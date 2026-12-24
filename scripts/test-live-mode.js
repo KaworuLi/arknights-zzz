@@ -366,7 +366,7 @@ const last = () => messages.filter(m => m.topic === 'frame').at(-1).payload;
         removedCount: 0,
         portableZip: {
           url: 'https://pan.quark.cn/s/allowed',
-          fallbackUrl: 'https://github.com/c-x-b/arknights-live/releases/tag/v0.3.1',
+          fallbackUrl: 'https://github.com/KaworuLi/arknights-zzz/releases/tag/v0.3.1',
         },
       };
       fakeUpdaterInstance = this;
@@ -474,8 +474,8 @@ const last = () => messages.filter(m => m.topic === 'frame').at(-1).payload;
   // 2) updater:open-url 严格校验白名单（仅允许当前 portableZip.url / fallbackUrl）
   assert.equal(await uInvoke('updater:open-url', 'https://evil.example/bad.zip'), false);
   assert.equal(await uInvoke('updater:open-url', 'https://pan.quark.cn/s/allowed'), true);
-  assert.equal(await uInvoke('updater:open-url', 'https://github.com/c-x-b/arknights-live/releases/tag/v0.3.1'), true);
-  assert.deepEqual(openedUrls, ['https://pan.quark.cn/s/allowed', 'https://github.com/c-x-b/arknights-live/releases/tag/v0.3.1']);
+  assert.equal(await uInvoke('updater:open-url', 'https://github.com/KaworuLi/arknights-zzz/releases/tag/v0.3.1'), true);
+  assert.deepEqual(openedUrls, ['https://pan.quark.cn/s/allowed', 'https://github.com/KaworuLi/arknights-zzz/releases/tag/v0.3.1']);
 
   // 3) 监听中 apply 被延后；停止监听（finishLive）后自动清掉 deferredReason
   await uInvoke('updater:download');

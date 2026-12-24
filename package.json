@@ -5,13 +5,13 @@
   "license": "GPL-3.0-or-later",
   "author": "arknights-live contributors",
   "description": "《明日方舟》卫戍协议对局实时覆盖层、旁路记录回放与战前战斗推演助手",
-  "homepage": "https://github.com/c-x-b/arknights-live#readme",
+  "homepage": "https://github.com/KaworuLi/arknights-zzz#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/c-x-b/arknights-live.git"
+    "url": "https://github.com/KaworuLi/arknights-zzz.git"
   },
   "bugs": {
-    "url": "https://github.com/c-x-b/arknights-live/issues"
+    "url": "https://github.com/KaworuLi/arknights-zzz/issues"
   },
   "keywords": [
     "arknights",

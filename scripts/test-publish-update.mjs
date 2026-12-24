@@ -296,7 +296,7 @@ async function run() {
       ['cos', 'r2'],
     );
     assert.equal(latest.portableZip.url, 'https://pan.quark.cn/s/demo123');
-    assert.equal(latest.portableZip.fallbackUrl, 'https://github.com/c-x-b/arknights-live/releases/tag/v0.3.1');
+    assert.equal(latest.portableZip.fallbackUrl, 'https://github.com/KaworuLi/arknights-zzz/releases/tag/v0.3.1');
     assert.equal(latest.portableZip.sha256, sha256(fs.readFileSync(rel1.portablePath)));
     assert.deepEqual(latest.releaseNotes, ['优化：测试热更增量', '修复若干边界问题']);
     assert.equal(latest.releaseNotesMarkdown, '- **优化**：测试热更增量\n- 修复若干边界问题');

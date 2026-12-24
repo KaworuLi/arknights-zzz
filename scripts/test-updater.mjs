@@ -354,7 +354,7 @@ async function run() {
       manifestSha256: remoteM.sha256,
       portableZip: {
         url: 'https://pan.quark.cn/s/demo',
-        fallbackUrl: 'https://github.com/c-x-b/arknights-live/releases/tag/v0.3.1',
+        fallbackUrl: 'https://github.com/KaworuLi/arknights-zzz/releases/tag/v0.3.1',
       },
       minAutoUpdateVersion: '0.3.0',
       ...overrides,
@@ -412,7 +412,7 @@ async function run() {
     // 3c) Electron 底座升级 / 低于最低基线 -> full-required（同时校验非法 portableZip 协议会被剔除）
     currentLatest = makeFeed({
       electronVersion: '46.0.0',
-      portableZip: { url: 'file:///C:/evil.exe', fallbackUrl: 'https://github.com/c-x-b/arknights-live/releases/tag/v0.3.1' },
+      portableZip: { url: 'file:///C:/evil.exe', fallbackUrl: 'https://github.com/KaworuLi/arknights-zzz/releases/tag/v0.3.1' },
     });
     const sFullBadUrl = await createSvc().checkForUpdates();
     assert.equal(sFullBadUrl.status, 'full-required');

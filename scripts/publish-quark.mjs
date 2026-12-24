@@ -91,7 +91,7 @@ export function buildQuarkGuideFile(version) {
     '3. v0.3.0 及以上老玩家：推荐直接在软件内「设置 -> 软件更新」一键在线更新（国内直连免梯子）；如需手动覆盖，也可下载同版本的「【增量补丁】」解压覆盖旧目录。',
     '',
     'GitHub Release 与完整更新日志：',
-    `https://github.com/c-x-b/arknights-live/releases/tag/v${ver}`,
+    `https://github.com/KaworuLi/arknights-zzz/releases/tag/v${ver}`,
     '',
   ];
   return { fileName, content: lines.join('\r\n') };
